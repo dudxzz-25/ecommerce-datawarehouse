@@ -1,3 +1,38 @@
+# E-commerce Data Warehouse — Analytics-Ready Sales Data
+
+[![CI](https://github.com/dudxzz-25/ecommerce-datawarehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/dudxzz-25/ecommerce-datawarehouse/actions/workflows/ci.yml)
+
+A dimensional data warehouse demonstration that transforms operational sales records into a star schema for BI and reporting.
+
+**Business use case:** consolidate customer, product, date and channel information into a consistent sales model for revenue and performance analysis.
+
+## Architecture and deliverables
+
+- Four dimensions: customer, product, date and channel.
+- Sales fact table with surrogate keys, quantities, prices, discounts and monetary measures.
+- Python ETL, SQLite schema, analytical SQL and automated tests.
+
+**Stack:** Python, Pandas, SQLite, SQL, dimensional modeling.
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+python scripts/generate_source.py
+python src/load_dw.py
+python -m unittest discover -s tests -v
+```
+
+Review [schema.sql](sql/schema.sql) and [analytics.sql](sql/analytics.sql). The database is generated in `data/output/ecommerce_dw.db`.
+
+**Scope:** local demonstration warehouse, not a production incremental-load or orchestration platform.
+
+[Leia a documentação em português](#português-brasil)
+
+---
+
+## Português (Brasil)
+
 # E-commerce Data Warehouse
 
 <p align="center">

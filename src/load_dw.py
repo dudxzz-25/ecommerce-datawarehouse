@@ -16,6 +16,8 @@ def build_dimensions(customers,products,sales):
 def make_fact(sales,dc,dp,dd,dch):
     f=sales.copy(); f["sale_date"]=pd.to_datetime(f.sale_date).dt.strftime("%Y-%m-%d")
     f=f.merge(dc[["customer_id","customer_key"]],on="customer_id").merge(dp[["product_id","product_key"]],on="product_id").merge(dd[["full_date","date_key"]],left_on="sale_date",right_on="full_date").merge(dch,on="channel")
+    if len(f) != len(sales):
+        raise ValueError("Junções dimensionais alteraram a quantidade de vendas; revise chaves e dimensões.")
     f["gross_amount"]=(f.quantity*f.unit_price).round(2); f["net_amount"]=(f.gross_amount*(1-f.discount_pct)).round(2)
     f=f.reset_index(drop=True); f.insert(0,"sale_key",range(1,len(f)+1))
     return f[["sale_key","sale_id","customer_key","product_key","date_key","channel_key","quantity","unit_price","discount_pct","gross_amount","net_amount"]]

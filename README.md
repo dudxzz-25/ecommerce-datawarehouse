@@ -147,3 +147,7 @@ O projeto utiliza SQLite e dados sintéticos para manter a execução local simp
 Desenvolvido por **Eduardo de Toledo Dias**.
 
 [Portfólio](https://dudxzz-25.github.io/portfolio-web/) · [GitHub](https://github.com/dudxzz-25) · [LinkedIn](https://www.linkedin.com/in/eduardo-de-toledo-dias-880b9834b/)
+
+## Qualidade e limitações operacionais
+
+O ETL dimensional usa surrogate keys e junções internas. A carga rejeita perdas de linhas na construção da fato para impedir que vendas sem dimensão desapareçam silenciosamente. Confira contagem de vendas, receita bruta/líquida e integridade referencial antes de promover uma carga.
